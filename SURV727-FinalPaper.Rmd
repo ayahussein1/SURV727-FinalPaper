@@ -43,7 +43,7 @@ library(sentimentr)
 
 ##Topic Modeling
 
-(insert note about how topic modeling is difficult to reproduce and for that reason we aren't including the results here for repressntative comments but we can include them for topic model plots that we saved in the google doc)
+Because LDA topic modeling results can vary between runs, representative posts are not included in the appendix; however, the topic model plots generated during the original analysis have been retained and are included for reference as images.
 
 #Topic Modeling: Pre-Election
 
