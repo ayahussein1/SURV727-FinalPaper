@@ -733,7 +733,7 @@ Load data
 
 ```{r}
 # Replace with the path to your local file
-rdemscomments_b<-stream_in(file("~/rdemscomments-b.jsonl"))
+rdemscomments_b<-stream_in(file("rdemscomments-b.jsonl"))
 ```
 
 Run sentiment analysis
@@ -762,7 +762,7 @@ Load data
 
 ```{r}
 # Replace with the path to your local file
-rdemscomments_a<-stream_in(file("~/rdemscomments-a.jsonl"))
+rdemscomments_a<-stream_in(file("rdemscomments-a.jsonl"))
 ```
 
 Run sentiment analysis
