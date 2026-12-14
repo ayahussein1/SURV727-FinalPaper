@@ -584,13 +584,29 @@ Load data
 
 ```{r}
 # Replace with the path to your local file
-
+rpolitics_comments_a<-stream_in(file("~/r_politics_comments.jsonl"))
 ```
 
 Run sentiment analysis
 
 ```{r}
+sent_pol_a <- rpolitics_comments_a |> 
+  distinct(permalink, .keep_all = TRUE) |>
+  mutate(text_clean = body |> 
+           textclean::replace_html() |> 
+           textclean::replace_url())
 
+scores_pol_a <- sentimentr::sentiment_by(sentimentr::get_sentences(sent_pol_a$text_clean))
+sent_pol_a$ave_sentiment <- scores_pol_a$ave_sentiment
+sent_pol_a$word_count    <- scores_pol_a$word_count
+
+sent_pol_a <- sent_pol_a |>
+  mutate(sentiment_label = case_when(
+    ave_sentiment >  0.05 ~ "positive",
+    ave_sentiment < -0.05 ~ "negative",
+    TRUE                  ~ "neutral"))
+
+sent_pol_a |> count(sentiment_label) |> mutate(pct = n / sum(n))
 ```
 
 #Pre-election: r/Conservative
@@ -717,13 +733,27 @@ Load data
 
 ```{r}
 # Replace with the path to your local file
-
+rdemscomments_b<-stream_in(file("~/rdemscomments-b.jsonl"))
 ```
 
 Run sentiment analysis
 
 ```{r}
+sent_demsb <- rdemscomments_b |> 
+  distinct(permalink, .keep_all = TRUE) |>
+  mutate(text_clean = body |> textclean::replace_html() |> textclean::replace_url())
 
+scores_demsb <- sentimentr::sentiment_by(sentimentr::get_sentences(sent$text_clean))
+sent_demsb$ave_sentiment <- scores_demsb$ave_sentiment
+sent_demsb$word_count    <- scores_demsb$word_count
+
+sent_demsb <- sent_demsb |>
+  mutate(sentiment_label = case_when(
+    ave_sentiment >  0.05 ~ "positive",
+    ave_sentiment < -0.05 ~ "negative",
+    TRUE                  ~ "neutral"))
+
+sent_demsb |> count(sentiment_label) |> mutate(pct = n / sum(n))
 ```
 
 #Post-election: r/democrats
@@ -732,13 +762,27 @@ Load data
 
 ```{r}
 # Replace with the path to your local file
-
+rdemscomments_a<-stream_in(file("~/rdemscomments-a.jsonl"))
 ```
 
 Run sentiment analysis
 
 ```{r}
+sent_a_d <- rdemscomments_a |> 
+  distinct(permalink, .keep_all = TRUE) |>
+  mutate(text_clean = body |> textclean::replace_html() |> textclean::replace_url())
 
+scores_a_d <- sentimentr::sentiment_by(sentimentr::get_sentences(sent_a_d$text_clean))
+sent_a_d$ave_sentiment <- scores_a_d$ave_sentiment
+sent_a_d$word_count    <- scores_a_d$word_count
+
+sent_a_d <- sent_a_d |>
+  mutate(sentiment_label = case_when(
+    ave_sentiment >  0.05 ~ "positive",
+    ave_sentiment < -0.05 ~ "negative",
+    TRUE                  ~ "neutral"))
+
+sent_a_d |> count(sentiment_label) |> mutate(pct = n / sum(n))
 ```
 
 
