@@ -706,14 +706,14 @@ Below is all the code used for the sentiment analysis results. It includes the s
 
 Load data
 
-```{r}
+```{r, eval=FALSE}
 # Replace with the path to your local file
 politics_comments_b <- stream_in(file("r_politics_comments_b.jsonl"))
 ```
 
 Run sentiment analysis
 
-```{r}
+```{r, eval=FALSE}
 # Clean the original Reddit comments
 politics_comments_b <- politics_comments_b |>
   mutate(
@@ -765,14 +765,14 @@ politics_sentiment_b
 
 Load data
 
-```{r}
+```{r, eval=FALSE}
 # Replace with the path to your local file
 rpolitics_comments_a<-stream_in(file("r_politics_comments.jsonl"))
 ```
 
 Run sentiment analysis
 
-```{r}
+```{r, eval=FALSE}
 sent_pol_a <- rpolitics_comments_a |> 
   distinct(permalink, .keep_all = TRUE) |>
   mutate(text_clean = body |> 
