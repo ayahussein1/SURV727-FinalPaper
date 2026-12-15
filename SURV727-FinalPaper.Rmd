@@ -767,7 +767,7 @@ Load data
 
 ```{r}
 # Replace with the path to your local file
-rpolitics_comments_a<-stream_in(file("~/r_politics_comments.jsonl"))
+rpolitics_comments_a<-stream_in(file("r_politics_comments.jsonl"))
 ```
 
 Run sentiment analysis
