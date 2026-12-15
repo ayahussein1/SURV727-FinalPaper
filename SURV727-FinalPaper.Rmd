@@ -846,7 +846,7 @@ sent_demsb <- rdemscomments_b |>
   distinct(permalink, .keep_all = TRUE) |>
   mutate(text_clean = body |> textclean::replace_html() |> textclean::replace_url())
 
-scores_demsb <- sentimentr::sentiment_by(sentimentr::get_sentences(sent$text_clean))
+scores_demsb <- sentimentr::sentiment_by(sentimentr::get_sentences(sent_demsb$text_clean))
 sent_demsb$ave_sentiment <- scores_demsb$ave_sentiment
 sent_demsb$word_count    <- scores_demsb$word_count
 
