@@ -298,6 +298,18 @@ plot_topics(rpoliticsb_model2)
 plot_topics(rpoliticsb_model3)
 ```
 
+```{r, echo=FALSE, out.width="80%"}
+knitr::include_graphics("surv727b4.png")
+```
+
+```{r, echo=FALSE, out.width="80%"}
+knitr::include_graphics("surv727b5.png")
+```
+
+```{r, echo=FALSE, out.width="80%"}
+knitr::include_graphics("surv727b6.png")
+```
+
 Representative posts
 
 ```{r}
@@ -530,6 +542,18 @@ plot_topics(rpoliticsa_model2)
 
 # Model 3: 6 topics
 plot_topics(rpoliticsa_model3)
+```
+
+```{r, echo=FALSE, out.width="80%"}
+knitr::include_graphics("surv727a4.png")
+```
+
+```{r, echo=FALSE, out.width="80%"}
+knitr::include_graphics("surv727a5.png")
+```
+
+```{r, echo=FALSE, out.width="80%"}
+knitr::include_graphics("surv727a6.png")
 ```
 
 Representative posts
