@@ -10,12 +10,11 @@ output: pdf_document
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ```
 
-###GITHUB LINK
+## GITHUB LINK
 
-https://github.com/ayahussein1/SURV727-FinalPaper.git
+<https://github.com/ayahussein1/SURV727-FinalPaper.git>
 
-
-###INTRODUCTION
+## INTRODUCTION
 
 The 2026 Midterm elections resulted in an astounding victory for the Democratic Party. Touted as a "blue wave" by media outlets and voters alike, the election not only shifted the balance of power in Washington but also resulted in several historic firsts in both state and federal elections. These included Keisha Lance Bottoms, who became the first Black woman elected governor in the United States and the first woman to serve as governor of Georgia, as well as Abdul El-Sayed, who became the first Muslim elected to the U.S. Senate.
 
@@ -23,16 +22,15 @@ The past year has been a turbulent one for American politics, with domestic issu
 
 Social media has become a main form of communication, and platforms like Reddit provide spaces for people to discuss American politics and current events. Subreddits such as r/politics, r/Conservative, and r/democrats serve as communities where users can anonymously engage in discussions about issues. While each subreddit has a different political orientation and audience, examining discussions across these communities gives us an opportunity to explore how political conversations and attitudes may differ among users with varying political identities.
 
-##Research question and aims
+### Research question and aims
 
 With this research, we want to examine how discussion topics and comment sentiment changed before and after the 2026 Midterm elections across politically-oriented Reddit communities. Specifically, the research will use Reddit data collected from three days before and three days after the November 3rd election to address two aims.
 
 First, Latent Dirichlet Allocation (LDA) topic modeling will be applied to posts from r/politics to identify the most prominent discussion topics before and after the election and examine how these topics may have changed. Second, sentiment analysis will be conducted on comments from r/politics, r/Conservative, and r/democrats to examine overall comment sentiment across the three communities and determine whether sentiment differed before, during, and after the election. Together, these approaches will provide a descriptive analysis of how political discussions and overall sentiment varied across different Reddit communities during this period.
 
+## METHODS
 
-###METHODS
-
-##Data Source
+### Data Source
 
 The data for this analysis were collected from Reddit through an online data access tool called Arctic Shift, which provides a public API. The subreddits r/politics, r/Conservative, and r/democrats were selected for this analysis for three reasons. First, these subreddits are dedicated to political discussion, making them useful for exploring how topics and sentiments change from before the election to after the election. Other subreddits are far less likely to contain the type of data we are interested in. Second, these subreddits were chosen because they have larger amounts of data than other political subreddits. Third, these subreddits represent different political audiences of interest. The r/politics subreddit is formally unaffiliated with any particular political identity, so it serves as a more general source of political opinion and discourse. On the other hand, r/Conservative and r/democrats serve right-leaning and left-leaning political audiences, respectively.
 
@@ -40,44 +38,43 @@ The data were collected across two periods: the three days before the election (
 
 As far as preprocessing for the datasets, we did use slightly different processes for each analysis method, which are detailed in the next section.
 
-##Analysis
+### Analysis
 
 Topic modeling for this analysis was applied only to the titles of Reddit posts in the r/politics subreddit. This is because the titles provide information about the subject matter being discussed. Oftentimes, in political subreddits, posts contain links to news articles. Many of these posts do not have any body text, making the titles a more useful source for identifying popular topics. We focused on the r/politics subreddit for this analysis, because it was where a lot of links were posted fostering general political discussion without a heavy focus on the views of one political affiliation over another.
 
 Sentiment analysis was applied only to Reddit comments because these contain more opinionated language. Once again, post bodies do not provide enough useful information for sentiment analysis purposes, since many consist primarily of links to news articles. Post titles were also not used for sentiment analysis because they typically contain more objective statements. For this analysis, we decided to focus on all three subreddits (r/politics, r/Conservative and r/democrats) in order to compare sentiment across different political audiences and environments.
 
-Topic modeling and sentiment analysis share some similarities in their data preprocessing.  For topic modeling, we removed stopwords, symbols, punctuation, emojis, and numbers. We also removed posts that did not contain actual title text and instead stated "removed by moderator," indicating that the posts had been deleted. For sentiment analysis, we kept a lot of the stopwords and mainly cleaned up symbols and URLs. The reason for this was to keep words that could provide necessary context for analyzing the sentiment of the comment.
+Topic modeling and sentiment analysis share some similarities in their data preprocessing. For topic modeling, we removed stopwords, symbols, punctuation, emojis, and numbers. We also removed posts that did not contain actual title text and instead stated "removed by moderator," indicating that the posts had been deleted. For sentiment analysis, we kept a lot of the stopwords and mainly cleaned up symbols and URLs. The reason for this was to keep words that could provide necessary context for analyzing the sentiment of the comment.
 
 For topic modeling, we used Latent Dirichlet Allocation (LDA) to identify common themes within the Reddit posts. To determine the appropriate number of topics, we examined perplexity and divergence across different topic counts, which helped narrow down the models to four, five, and six topics. We then compared the models and selected the one that provided the most distinct and interpretable topics. We landed on six topics for both before and after the election.
 
+## RESULTS
 
-###RESULTS
-
-##Topic Modeling
+### Topic Modeling
 
 To examine changes in political discussions surrounding the 2026 midterm elections, Latent Dirichlet Allocation (LDA) topic modeling was applied to Reddit posts collected from r/politics. Two separate datasets were analyzed, representing discussions from three days before the election (October 31 - November 2, 2026) and three days after the election (November 4 - 6, 2026). The datasets were processed to remove irrelevant and/or deleted text, including URLs, punctuation, numbers, and stopwords, before being used to generate the topic models. As a result, before the election, we started with 491 posts and then we ended up with 471 after pre-processing steps (retaining 95.9% of posts). After the election, we started with 1,790 posts and ended up with 1,753 after pre-processing steps (retaining 97.9% of posts). We used the “quanteda" package in R to preprocess the Reddit post titles and conduct LDA topic modeling.
 
 To determine the appropriate number of topics for each model, we used a combination of two methods. First, we examined perplexity and divergence across different topic counts, as shown in Figures 1 and 2. This helped narrow down the potential models to four, five, and six topics. We then generated and compared LDA models using each of these topic counts, ultimately selecting the model with six topics because it provided the most distinct and interpretable topics. We also examined representative posts to help make this decision and determine whether the topics accurately reflected the content of the posts. Because LDA results can vary, the code and parameters used for this analysis are provided in the appendix to support reproducibility.
 
-```{r, echo=FALSE, out.width="80%"}
+```{r, echo=FALSE, out.width="90%"}
 knitr::include_graphics("surv727fig1.png")
 ```
 
-```{r, echo=FALSE, out.width="80%"}
+```{r, echo=FALSE, out.width="90%"}
 knitr::include_graphics("surv727fig2.png")
 ```
 
-#Before Election
+#### Before Election
 
 Table 1 presents the results of the LDA topic modeling conducted on 471 posts collected from the r/politics subreddit during the three days preceding the election (October 31 - November 2, 2026).
 
-```{r, echo=FALSE, out.width="80%"}
+```{r, echo=FALSE, out.width="90%"}
 knitr::include_graphics("surv727tab1.png")
 ```
 
 Figure 3 provides a visual representation of these results using bar charts to display the probability of each word appearing within its respective topic.
 
-```{r, echo=FALSE, out.width="80%"}
+```{r, echo=FALSE, out.width="90%"}
 knitr::include_graphics("surv727fig3.png")
 ```
 
@@ -97,17 +94,17 @@ Overall, these topics cover a range of broad political issues. Some are directly
 
 There is also some overlap between issues, resulting in topics that include more than one subject. For example, Topic 2 appears to cover both the Alaska Senate race and the Epstein files. Although these two subjects seem unrelated, they both involve lawsuits. In the case of the Alaska Senate race, there was discussion of a potential lawsuit because an independent challenger shared the same name as the Republican incumbent, which could potentially cause confusion among voters and disadvantage the incumbent. Meanwhile, the lawsuits surrounding the Epstein files relate to the DOJ not releasing all of the files as instructed by Congress.
 
-#After Election
+#### After Election
 
 Table 2 presents the results of the LDA topic modeling conducted on 1,753 posts collected from the r/politics subreddit during the three days following the election (November 4 - 6, 2026).
 
-```{r, echo=FALSE, out.width="80%"}
+```{r, echo=FALSE, out.width="90%"}
 knitr::include_graphics("surv727tab2.png")
 ```
 
 Figure 4 provides a visual representation of these results using bar charts to display the probability of each word appearing within its respective topic.
 
-```{r, echo=FALSE, out.width="80%"}
+```{r, echo=FALSE, out.width="90%"}
 knitr::include_graphics("surv727fig4.png")
 ```
 
@@ -127,8 +124,7 @@ Overall, four of the six topics have some variation of discussing the Democrats�
 
 The post-election topics are also more easily identifiable and distinct compared to the pre-election topics. All six are related to the election results or their aftermath, rather than covering a wider range of political issues. Although there is still some overlap, such as the different Senate races grouped together in Topic 2, we can more clearly recognize what each topic is discussing. Overall, the post-election discussions appear to focus much more directly on the results of the election, rather than the broader and sometimes overlapping political issues that appeared in the pre-election topics.
 
-
-##Sentiment Analysis
+### Sentiment Analysis
 
 Overall, most of the findings across the different sentiment analyses are intuitive. We used the “sentimentr” package in R to analyze the sentiment of Reddit comments and calculate average sentiment scores.
 
@@ -150,22 +146,21 @@ knitr::include_graphics("surv727tab4.png")
 
 One of the more surprising results found in the sentiment analyses is that positive sentiments do not change by a large margin in r/Conservative. While positivity increased across all three subreddits, the increase in r/Conservative was less than one percentage point.
 
+## DISCUSSION
 
-###DISCUSSION
-
-##Interpretation and broader implications
+### Interpretation and broader implications
 
 Looking at the LDA topic modeling results, it becomes clear that political discussion in r/politics shifted from focusing on a broader range of political issues before the election to focusing much more directly on the election results afterward. With the exception of the Iran War, the issues that appeared in the pre-election topic model were not as prominent in the post-election model. This is also reflected in the fact that the pre-election topics were less easily identifiable than the post-election topics. One possible explanation is that broader political discussions tend to involve several interconnected issues, which can result in topics being grouped together because they share some common terms. In contrast, the post-election discussions were more directly centered on the election itself, making the topics easier to distinguish.
 
 One broader implication of this finding is that the focus of political discussions may change depending on where the country is in the election cycle. Before an election, discussions may be more focused on individual political issues, current events, and how they relate to one another. However, immediately following a major election, the results themselves can become the main focus of discussion. Rather than discussing the issues independently, users may shift toward discussing the politicians who won, what their victories mean, and how the results could affect those same issues moving forward. In this sense, the election results may temporarily take priority over the individual political issues that were being discussed beforehand.
 
-Sentiment analysis results from r/politics reveal that this subreddit may be left or liberal-learning.  Although many of the statistics in this subreddit fall in the middle of the statistics for r/Conservative and r/democrats, there is an increase in positive sentiments and a decrease in negative sentiments before and after the election within r/politics. Also, r/politics shares the same rounded percentage points for an increase in positive sentiment with r/democrats.  These two subreddits are still distinct though because r/democrats positivity rounds to 40% post-election while r/politics rounds to 36%.  
+Sentiment analysis results from r/politics reveal that this subreddit may be left or liberal-learning. Although many of the statistics in this subreddit fall in the middle of the statistics for r/Conservative and r/democrats, there is an increase in positive sentiments and a decrease in negative sentiments before and after the election within r/politics. Also, r/politics shares the same rounded percentage points for an increase in positive sentiment with r/democrats. These two subreddits are still distinct though because r/democrats positivity rounds to 40% post-election while r/politics rounds to 36%.
 
 A surprising result is that r/democrats and r/Conservatives share the same percentage for positive sentiments after the election. Perhaps neutral minded commenters in r/Conservative turned more pessimistic or negative post-election, but that inference is based on a few assumptions which are founded on the premise that there are no sampling flaws. In reality, various individuals post a variety of comments before and after the election. This is discussed further in the limitations section.
 
-Regardless, if we assume that the populations inferred from the samples are comparable, further extrapolations can be made about why the percentage for positivity increased within the r/Conservative subreddit. There is the potential that some conservatives no longer support the current republican or right-wing establishment within the federal government right now.  
+Regardless, if we assume that the populations inferred from the samples are comparable, further extrapolations can be made about why the percentage for positivity increased within the r/Conservative subreddit. There is the potential that some conservatives no longer support the current republican or right-wing establishment within the federal government right now.
 
-##Limitations
+### Limitations
 
 One limitation of our findings is that we covered a relatively short period of time. We only examined the three days before and after the election, so we cannot say that these results are representative of the entire election cycle. Similarly, Reddit users are not representative of the entire American electorate, or even the entirety of the social media discourse environment. This makes our findings less generalizable, as they are specific to one social media platform and a relatively short time period.
 
@@ -175,9 +170,9 @@ A final limitation that we need to consider is one that applies to text analysis
 
 A final consideration for these analyses is sampling assumptions. One assumption that could be made, for example, is that the positive-sentiment results before and after the election reflect the same majority of commentators. So, say for r/democrats, we are assuming that most of the positive commentators before the election have the same sentiments after the election, and they are joined by commentators who were only neutral or negative before. Similarly, there is also the assumption that those commenters which were negative before stayed negative after and were joined by new negative commenters, and so on.
 
-Commentators in the real world can hold multiple opinions at once, and changes in individuals’ opinions may not be clearly nor explicitly reflected in aggregative numerical results.  When conducting any sort of data analysis, inferences on a population cannot be necessarily applied to an individual level nor a sub-population level.  Furthermore, projecting conclusions onto individuals from aggregate level data can lead to incorrect conflations on the aggregate. 
+Commentators in the real world can hold multiple opinions at once, and changes in individuals’ opinions may not be clearly nor explicitly reflected in aggregative numerical results. When conducting any sort of data analysis, inferences on a population cannot be necessarily applied to an individual level nor a sub-population level. Furthermore, projecting conclusions onto individuals from aggregate level data can lead to incorrect conflations on the aggregate.
 
-##Recommendations
+### Recommendations
 
 One way to address some of the inaccuracies associated with topic modeling and sentiment analysis would be to incorporate human evaluations of the results. This could involve selecting a sample of posts and comments and comparing the actual text with the topics or sentiment classifications assigned by the software. Human reviewers could help identify instances where the software misinterpreted the meaning of a post or comment, particularly when sarcasm, context, or more complicated language is involved. This would be a useful addition to any follow-up study and could help make the results more reliable.
 
@@ -185,10 +180,9 @@ Another area for future research would be to revisit some of the topic models an
 
 It is also worth considering whether the unusually high level of attention given to the election results in the post-election discussions was influenced by the nature of the election itself. The sweeping Democratic victories across several races, combined with an already divisive political environment, may have contributed to the amount of discussion surrounding the results. It would be interesting to examine whether similar patterns occur following elections in different political climates. For example, would election results dominate political discussions to the same extent following a more closely contested election, or would users continue focusing more heavily on individual political issues? Further research could compare Reddit discussions across multiple election cycles to determine whether the patterns observed in this study are specific to the 2026 midterm elections or reflect a more general shift in political discussion immediately following an election.
 
+## APPENDIX
 
-###APPENDIX
-
-##Libraries
+### Libraries
 
 ```{r}
 library(jsonlite)
@@ -200,11 +194,11 @@ library(tidytext)
 library(sentimentr)
 ```
 
-##Topic Modeling
+### Topic Modeling
 
 Because LDA topic modeling results can vary between runs, representative posts are not included in the appendix; however, the topic model plots generated during the original analysis have been retained and are included for reference as images.
 
-#Topic Modeling: Pre-Election
+#### Topic Modeling: Pre-Election
 
 Load data
 
@@ -451,7 +445,7 @@ representative_posts_6 <- get_representative_posts(
 print(representative_posts_6, n = 18)
 ```
 
-#Topic Modeling: Post-Election
+#### Topic Modeling: Post-Election
 
 Load data
 
@@ -697,12 +691,11 @@ representative_posts_6 <- get_representative_posts(
 print(representative_posts_6, n = 18)
 ```
 
-
-##Sentiment Analysis
+### Sentiment Analysis
 
 Below is all the code used for the sentiment analysis results. It includes the sreults of the code as well.
 
-#Pre-election: r/politics 
+#### Pre-election: r/politics
 
 Load data
 
@@ -761,7 +754,7 @@ politics_sentiment_b <- sentiment_by_comment_b |>
 politics_sentiment_b
 ```
 
-#Post-election: r/politics
+#### Post-election: r/politics
 
 Load data
 
@@ -792,7 +785,7 @@ sent_pol_a <- sent_pol_a |>
 sent_pol_a |> count(sentiment_label) |> mutate(pct = n / sum(n))
 ```
 
-#Pre-election: r/Conservative
+#### Pre-election: r/Conservative
 
 Load data
 
@@ -851,7 +844,7 @@ conservative_sentiment_b <- sentiment_by_comment_b |>
 conservative_sentiment_b
 ```
 
-#Post-election: r/Conservative
+#### Post-election: r/Conservative
 
 Load data
 
@@ -910,7 +903,7 @@ conservative_sentiment_a <- sentiment_by_comment_a |>
 conservative_sentiment_a
 ```
 
-#Pre-election: r/democrats
+#### Pre-election: r/democrats
 
 Load data
 
@@ -939,7 +932,7 @@ sent_demsb <- sent_demsb |>
 sent_demsb |> count(sentiment_label) |> mutate(pct = n / sum(n))
 ```
 
-#Post-election: r/democrats
+#### Post-election: r/democrats
 
 Load data
 
